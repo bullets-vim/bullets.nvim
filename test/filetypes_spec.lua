@@ -16,4 +16,20 @@ describe('filetypes', function()
     assert.is_true(ft == 'text' or ft == 'markdown', "Expected 'text' or 'markdown' filetype, got: " .. tostring(ft))
     vim.cmd 'bdelete!'
   end)
+
+  it('maps buffers without a filetype when enabled #ACT-008', function()
+    helpers.reset_config()
+    vim.cmd 'new'
+    assert.are.same('', vim.bo.filetype)
+    assert.are.same('<Plug>(bullets-newline)', vim.fn.maparg('<CR>', 'i'))
+    vim.cmd 'bwipeout!'
+  end)
+
+  it('does not map a new Lua file when empty-buffer activation is enabled #ACT-009', function()
+    helpers.reset_config()
+    vim.cmd('edit ' .. vim.fn.tempname() .. '.lua')
+    assert.are.same('lua', vim.bo.filetype)
+    assert.are.same('', vim.fn.maparg('<CR>', 'i'))
+    vim.cmd 'bwipeout!'
+  end)
 end)

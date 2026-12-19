@@ -65,3 +65,15 @@ The plugin SHALL install the newline continuation mapping in configured filetype
 - GIVEN a `.txt` buffer is opened
 - WHEN Neovim detects its filetype
 - THEN the buffer has a text-compatible filetype supported by the plugin defaults
+
+#### Scenario: Buffers without a filetype can opt in {#ACT-008}
+
+- GIVEN empty-buffer activation is enabled
+- WHEN a buffer opens and no filetype is detected
+- THEN the newline continuation mapping is installed
+
+#### Scenario: Empty-buffer activation respects detected filetypes {#ACT-009}
+
+- GIVEN empty-buffer activation is enabled
+- WHEN a buffer opens and Neovim detects an unsupported filetype
+- THEN the newline continuation mapping is not installed

@@ -37,6 +37,10 @@ require("bullets").setup({})
 Vim is unsupported. Vimscript configuration, including `vim.g.bullets_*` variables, is unsupported.
 Configure this plugin only with `require("bullets").setup({})` or lazy.nvim `opts`.
 
+To use bullets in buffers without a filetype, set `enable_in_empty_buffers = true`.
+If you lazy-load by filetype, also load the plugin when a buffer without a
+filetype opens. Keep empty strings out of lazy.nvim's `ft` list.
+
 ## Options
 
 Defaults from `lua/bullets/config.lua`:

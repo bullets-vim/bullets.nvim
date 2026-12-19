@@ -126,11 +126,6 @@ local function add_default_mappings(buf)
   end)
 end
 
-local function should_configure_buffer(buf)
-  return vim.tbl_contains(config.options.enabled_file_types, vim.bo[buf].filetype)
-    or (config.options.enable_in_empty_buffers and vim.bo[buf].filetype == '')
-end
-
 local function add_custom_mappings(buf)
   for _, item in ipairs(config.options.custom_mappings) do
     map_buffer(buf, item[1], item[2], item[3], { remap = true })
@@ -155,16 +150,31 @@ local function add_autocmds()
     end,
   })
 
+  local current_buf = vim.api.nvim_get_current_buf()
+  if vim.tbl_contains(config.options.enabled_file_types, vim.bo[current_buf].filetype) then
+    configure_buffer(current_buf)
+  end
+
   if config.options.enable_in_empty_buffers then
-    vim.api.nvim_create_autocmd({ 'BufNew', 'BufRead' }, {
+    local autocmd
+    local function configure_untyped_buffer(buf)
+      if vim.bo[buf].filetype == '' and vim.b[buf].bullets_untyped_autocmd ~= autocmd then
+        configure_buffer(buf)
+        vim.b[buf].bullets_untyped_autocmd = autocmd
+      end
+    end
+
+    -- Wait until filetype detection and modelines have run.
+    autocmd = vim.api.nvim_create_autocmd({ 'BufWinEnter', 'VimEnter' }, {
       group = augroup,
-      pattern = '*',
       callback = function(event)
-        if vim.bo[event.buf].filetype == '' then
-          configure_buffer(event.buf)
-        end
+        configure_untyped_buffer(event.buf)
       end,
     })
+
+    if vim.v.vim_did_enter == 1 then
+      configure_untyped_buffer(current_buf)
+    end
   end
 end
 
@@ -175,11 +185,6 @@ function M.setup(options)
   add_commands()
   add_plug_mappings()
   add_autocmds()
-
-  local current_buf = vim.api.nvim_get_current_buf()
-  if should_configure_buffer(current_buf) then
-    configure_buffer(current_buf)
-  end
 end
 
 return M
