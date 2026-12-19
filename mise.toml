@@ -5,8 +5,6 @@ gitleaks = "latest"
 lefthook = "latest"
 lua-language-server = "3"
 neovim = "latest"
-# @kitlangton/stack@0.2.0 is a low-traffic direct mise tool with npm trusted-publisher provenance.
-"npm:@kitlangton/stack" = { version = "latest", aube_args = "--allow-low-downloads" }
 taplo = "latest"
 stylua = "2"
 aube = "latest"
