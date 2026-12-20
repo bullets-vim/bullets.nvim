@@ -5,18 +5,26 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+  contents: read
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      - name: Generate release app token
+        id: release_app_token
+        # v3.5.0 is an immutable GitHub release.
+        uses: actions/create-github-app-token@v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Release Please
         uses: dkarter/release-please-action@5931f1e9ef68429590dc13ea0655d0a2708cbd2f
         with:
-          token: ${{ secrets.RELEASE_PLEASE_GITHUB_TOKEN || github.token }}
+          token: ${{ steps.release_app_token.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
           signing-gpg-private-key: ${{ secrets.RELEASE_PLEASE_GPG_PRIVATE_KEY }}
