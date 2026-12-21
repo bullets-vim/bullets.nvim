@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.2](https://github.com/bullets-vim/bullets.nvim/compare/v1.0.1...v1.0.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* use a GitHub App token for releases ([#36](https://github.com/bullets-vim/bullets.nvim/issues/36)) ([10e653c](https://github.com/bullets-vim/bullets.nvim/commit/10e653c8cd38d40224ee4906139319fbf65444ac))
+* wait for filetype detection before mapping ([#34](https://github.com/bullets-vim/bullets.nvim/issues/34)) ([c6ff177](https://github.com/bullets-vim/bullets.nvim/commit/c6ff177726f085f41f6a30a22732e3f396aabebc))
+
 ## [1.0.1](https://github.com/bullets-vim/bullets.nvim/compare/v1.0.0...v1.0.1) (2026-06-22)
 
 
